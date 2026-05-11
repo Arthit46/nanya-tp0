@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G6 | 南亞科技互動學習網頁</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: {} }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* 3D Flip Cards & Specific Styles */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { 
+            backface-visibility: hidden; 
+            -webkit-backface-visibility: hidden; 
+        }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .group:hover .group-hover\:rotate-y-180 { transform: rotateY(180deg); }
+        
+        /* Sidebar transition */
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: flex; flex-direction: column; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 transition-colors duration-300 dark:bg-slate-900 dark:text-gray-100 min-h-screen flex font-sans">
+
+    <!-- 左側選單 -->
+    <nav class="fixed left-0 top-0 h-full w-64 z-50 shadow-lg flex flex-col bg-white dark:bg-slate-900 transition-colors">
+        <div class="p-6 text-center border-b border-gray-200 dark:border-gray-700">
+            <div class="font-bold text-2xl text-blue-600 dark:text-blue-400">G6 | NANYA</div>
+        </div>
+        
+        <div class="flex flex-col flex-grow space-y-4 p-6 text-base font-medium overflow-y-auto" id="nav-menu">
+            <button onclick="switchTab('home')" data-tab="home" class="nav-btn text-left transition-colors text-blue-600 dark:text-blue-400 font-bold" data-i18n="nav_home">首頁</button>
+            <button onclick="switchTab('company')" data-tab="company" class="nav-btn text-left transition-colors hover:text-blue-500" data-i18n="nav_company">公司介紹</button>
+            <button onclick="switchTab('market')" data-tab="market" class="nav-btn text-left transition-colors hover:text-blue-500" data-i18n="nav_market">市場分析</button>
+            <button onclick="switchTab('resources')" data-tab="resources" class="nav-btn text-left transition-colors hover:text-blue-500" data-i18n="nav_resources">資源評價</button>
+            <button onclick="switchTab('strategy')" data-tab="strategy" class="nav-btn text-left transition-colors hover:text-blue-500" data-i18n="nav_strategy">成長策略</button>
+            <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn text-left transition-colors hover:text-blue-500" data-i18n="nav_quiz">互動測驗</button>
+            <button onclick="switchTab('team')" data-tab="team" class="nav-btn text-left transition-colors hover:text-blue-500" data-i18n="nav_team">團隊與反思</button>
+            <!-- 引用資料連結 -->
+            <a href="https://www.nanya.com/" target="_blank" rel="noopener noreferrer" class="text-left hover:text-blue-500 transition-colors" data-i18n="nav_references">引用資料</a>
+        </div>
+    </nav>
+
+    <!-- 頂端列 -->
+    <header class="fixed top-0 left-64 right-0 h-16 z-40 flex justify-end items-center px-8 shadow-sm backdrop-blur-md bg-white/90 dark:bg-slate-900/90 transition-colors">
+        <div class="flex items-center space-x-4">
+            <button onclick="toggleLang()" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Toggle Language">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+            </button>
+            <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Toggle Theme">
+                <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+            </button>
+            <button onclick="toggleSpeech()" id="audio-btn" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Audio Guide">
+                <i data-lucide="volume-x" id="icon-vol-off" class="w-5 h-5 block"></i>
+                <i data-lucide="volume-2" id="icon-vol-on" class="w-5 h-5 hidden animate-pulse text-blue-600 dark:text-blue-300"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="ml-64 mt-16 w-full flex-1 flex flex-col min-h-[calc(100vh-4rem)]">
+        <div class="flex-1 w-full">
+            
+            <!-- 1. 首頁 Section -->
+            <section id="home" class="tab-content active relative items-center justify-center min-h-[80vh] px-4 text-center bg-gradient-to-b from-blue-50 to-white dark:from-slate-800 dark:to-slate-900">
+                <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+                    <div class="absolute top-10 left-10 w-64 h-64 rounded-full bg-blue-400 blur-3xl"></div>
+                    <div class="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-teal-400 blur-3xl"></div>
+                </div>
+                <i data-lucide="cpu" class="w-20 h-20 mb-6 text-blue-600 dark:text-blue-400 mx-auto"></i>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4" data-i18n="hero_title">南亞科技 Nanya Technology</h1>
+                <p class="text-xl md:text-2xl mb-6 max-w-2xl mx-auto" data-i18n="hero_subtitle">驅動未來的記憶體核心 | 全球第四大 DRAM 製造商</p>
+                
+                <!-- 動機與介紹音檔播放器 -->
+                <div class="mb-8 p-4 rounded-2xl shadow-md flex flex-col items-center border bg-white/80 border-blue-100 dark:bg-slate-800/80 dark:border-slate-700 backdrop-blur-sm z-10 max-w-md mx-auto">
+                    <div class="flex items-center gap-2 mb-3 font-bold text-blue-600 dark:text-blue-400">
+                        <i data-lucide="volume-2" class="w-5 h-5"></i>
+                        <span data-i18n="audio_player_title">動機與介紹語音 (Motivation & Intro)</span>
+                    </div>
+                    <audio controls src="https://drive.google.com/uc?export=download&id=1KlxAhsAavj2bkasD5mt7XZmkY15QVRy3" class="w-72 md:w-96 rounded-full outline-none">
+                        您的瀏覽器不支援音訊播放器。
+                    </audio>
+                </div>
+
+                <div class="flex gap-4 z-10 justify-center">
+                    <button onclick="switchTab('company')" class="px-8 py-3 bg-blue-600 text-white rounded-full font-semibold hover:bg-blue-700 transition shadow-lg flex items-center">
+                        <span data-i18n="hero_btn">開始探索</span> <i data-lucide="chevron-down" class="ml-2 w-5 h-5"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. 公司與財務 Section -->
+            <section id="company" class="tab-content py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-10 text-center flex items-center justify-center gap-3">
+                    <i data-lucide="trending-up" class="text-blue-500"></i> <span data-i18n="comp_title">公司介紹與財務資訊</span>
+                </h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="p-8 rounded-2xl shadow-lg bg-white dark:bg-slate-800 transition-colors">
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="comp_hist_title">組織與歷史</h3>
+                        <p class="leading-relaxed text-lg opacity-80" data-i18n="comp_hist_desc">隸屬於台塑集團，為台灣最大、全球第四大 DRAM 製造商。具備從電路設計、製造生產到全球行銷的完整體系。業務涵蓋消費性、通訊及車用記憶體。</p>
+                    </div>
+                    <div class="p-8 rounded-2xl shadow-lg bg-white dark:bg-slate-800 transition-colors">
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="comp_fin_title">財務表現 (營收與EPS)</h3>
+                        <ul class="space-y-4 text-lg opacity-80">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i> <span data-i18n="comp_fin_rev24">2024年營收: 約 341.12 億元 (成長 14.2%)</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="trending-up" class="w-5 h-5 text-blue-500"></i> <span data-i18n="comp_fin_rev25">2025年預估: 665.37 億元</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="trending-up" class="w-5 h-5 text-orange-500"></i> <span data-i18n="comp_fin_eps">EPS波動: $7.4 -> $2.40 -> -$2.12 (受DRAM週期影響)</span></li>
+                        </ul>
+                        <div class="mt-6 h-32 flex items-end gap-4 border-b border-l border-gray-400 pb-2 pl-2">
+                            <div class="w-1/3 bg-blue-300 dark:bg-blue-800 rounded-t h-[40%] relative"><span class="absolute -top-6 text-sm">22'</span></div>
+                            <div class="w-1/3 bg-red-400 dark:bg-red-800 rounded-t h-[10%] relative"><span class="absolute -top-6 text-sm">23'</span></div>
+                            <div class="w-1/3 bg-blue-500 dark:bg-blue-600 rounded-t h-[60%] relative"><span class="absolute -top-6 text-sm">24'</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 市場分析 Section -->
+            <section id="market" class="tab-content py-20 bg-blue-50 dark:bg-slate-800/50 transition-colors">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl font-bold mb-8 flex items-center justify-center gap-3">
+                        <i data-lucide="globe" class="text-teal-500"></i> <span data-i18n="mkt_title">市場分析與競爭</span>
+                    </h2>
+                    <div class="max-w-3xl mx-auto text-lg leading-relaxed space-y-6 opacity-90 text-left md:text-center">
+                        <p data-i18n="mkt_desc1">主要競爭對手為三星 (Samsung)、SK海力士 (SK Hynix) 及美光 (Micron)。</p>
+                        <p data-i18n="mkt_desc2">DRAM 市場近期受 AI 需求驅動，PC和手機市場庫存修正後迎來大清倉，帶動報價回升。南亞科積極佈局高階與客製化記憶體市場。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 資源評價 Section -->
+            <section id="resources" class="tab-content py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-10 text-center flex items-center justify-center gap-3">
+                    <i data-lucide="award" class="text-purple-500"></i> <span data-i18n="res_title">資源評價 (翻轉字卡)</span>
+                </h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="group perspective-1000 w-full h-80 cursor-pointer">
+                        <div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 rounded-2xl shadow-xl bg-white dark:bg-slate-800">
+                            <div class="absolute w-full h-full backface-hidden flex flex-col items-center justify-center p-6 text-center">
+                                <i data-lucide="cpu" class="w-16 h-16 text-blue-500 mb-4"></i>
+                                <h3 class="text-2xl font-bold" data-i18n="res_card1_front">技術與研發資源</h3>
+                                <p class="mt-4 text-sm opacity-60" data-i18n="res_hover">Hover to flip / 懸停翻轉</p>
+                            </div>
+                            <div class="absolute w-full h-full backface-hidden rotate-y-180 flex items-center justify-center p-6 text-center rounded-2xl text-white bg-blue-600 dark:bg-blue-700">
+                                <p class="text-lg" data-i18n="res_card1_back">加速10奈米級世代技術轉換，掌握核心專利。研發新一代 DDR5/LPDDR5 晶片，提升產品附加價值。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="group perspective-1000 w-full h-80 cursor-pointer">
+                        <div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 rounded-2xl shadow-xl bg-white dark:bg-slate-800">
+                            <div class="absolute w-full h-full backface-hidden flex flex-col items-center justify-center p-6 text-center">
+                                <i data-lucide="trending-up" class="w-16 h-16 text-green-500 mb-4"></i>
+                                <h3 class="text-2xl font-bold" data-i18n="res_card2_front">集團與財務資源</h3>
+                                <p class="mt-4 text-sm opacity-60" data-i18n="res_hover">Hover to flip / 懸停翻轉</p>
+                            </div>
+                            <div class="absolute w-full h-full backface-hidden rotate-y-180 flex items-center justify-center p-6 text-center rounded-2xl text-white bg-green-600 dark:bg-green-700">
+                                <p class="text-lg" data-i18n="res_card2_back">背靠台塑集團強大資金庫，穩定資本支出與建廠計畫。即使面臨產業低谷，仍具備高度營運韌性。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="group perspective-1000 w-full h-80 cursor-pointer">
+                        <div class="relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180 rounded-2xl shadow-xl bg-white dark:bg-slate-800">
+                            <div class="absolute w-full h-full backface-hidden flex flex-col items-center justify-center p-6 text-center">
+                                <i data-lucide="leaf" class="w-16 h-16 text-teal-500 mb-4"></i>
+                                <h3 class="text-2xl font-bold" data-i18n="res_card3_front">永續與ESG資源</h3>
+                                <p class="mt-4 text-sm opacity-60" data-i18n="res_hover">Hover to flip / 懸停翻轉</p>
+                            </div>
+                            <div class="absolute w-full h-full backface-hidden rotate-y-180 flex items-center justify-center p-6 text-center rounded-2xl text-white bg-teal-600 dark:bg-teal-700">
+                                <p class="text-lg" data-i18n="res_card3_back">致力綠色製造、水資源循環再利用。實踐在地關懷與社會共好，打造高績效綠色企業。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. 策略與職缺 Section -->
+            <section id="strategy" class="tab-content py-20 bg-gray-100 dark:bg-slate-800/50 transition-colors">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div>
+                            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                                <i data-lucide="trending-up" class="text-orange-500"></i> <span data-i18n="str_title">未來成長策略</span>
+                            </h2>
+                            <ul class="space-y-6">
+                                <li class="flex gap-4 items-start">
+                                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold">1</span>
+                                    <p class="text-lg" data-i18n="str_1">加速世代轉換: 推進新世代製程，縮短與三大廠技術差距。</p>
+                                </li>
+                                <li class="flex gap-4 items-start">
+                                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold">2</span>
+                                    <p class="text-lg" data-i18n="str_2">拓展AI應用: 針對伺服器與AI終端設備，提供高效能記憶體解決方案。</p>
+                                </li>
+                                <li class="flex gap-4 items-start">
+                                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold">3</span>
+                                    <p class="text-lg" data-i18n="str_3">產能最佳化: 依據市場需求動態調整產能，提升毛利率。</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                                <i data-lucide="briefcase" class="text-blue-500"></i> <span data-i18n="job_title">104 職缺搜尋 (Mock Data)</span>
+                            </h2>
+                            <div class="space-y-4">
+                                <div class="p-6 rounded-xl border-l-4 border-blue-500 shadow-md bg-white dark:bg-slate-800">
+                                    <h4 class="text-xl font-bold" data-i18n="job_1_name">先進製程研發工程師</h4>
+                                    <p class="mt-2 opacity-80" data-i18n="job_1_req">具備半導體物理基礎，熟悉元件特性分析。</p>
+                                    <p class="mt-2 font-semibold text-blue-600 dark:text-blue-400" data-i18n="job_1_pay">薪資: 月薪 50,000 - 80,000 元</p>
+                                </div>
+                                <div class="p-6 rounded-xl border-l-4 border-teal-500 shadow-md bg-white dark:bg-slate-800">
+                                    <h4 class="text-xl font-bold" data-i18n="job_2_name">海外技術行銷專員</h4>
+                                    <p class="mt-2 opacity-80" data-i18n="job_2_req">精通英文，具備記憶體產品基礎知識。</p>
+                                    <p class="mt-2 font-semibold text-teal-600 dark:text-teal-400" data-i18n="job_2_pay">薪資: 面議 (具備績效獎金)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. 互動測驗 Section -->
+            <section id="quiz" class="tab-content py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="p-10 rounded-3xl shadow-2xl bg-white dark:bg-slate-800 transition-colors">
+                    <h2 class="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3">
+                        <i data-lucide="award" class="text-yellow-500"></i> <span data-i18n="quiz_title">互動問答挑戰</span>
+                    </h2>
+                    
+                    <div class="space-y-8" id="quiz-container">
+                        <!-- 動態生成測驗內容 -->
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-gray-300 dark:border-gray-600 text-center">
+                        <h3 class="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                            <span data-i18n="quiz_score">您的得分: </span> <span id="quiz-total-score">0</span> / 3
+                        </h3>
+                        <button onclick="resetQuiz()" class="mt-4 px-6 py-2 bg-gray-200 dark:bg-gray-700 rounded-full text-sm hover:bg-gray-300 dark:hover:bg-gray-600 transition" data-i18n="quiz_reset">重新測驗</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. 團隊與反思 Section -->
+            <section id="team" class="tab-content py-16 bg-white dark:bg-slate-900 transition-colors">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-200 dark:border-gray-700 pt-16">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <i data-lucide="users" class="text-blue-500"></i> <span data-i18n="team_title">團隊介紹、協作與 AI 反思</span>
+                    </h2>
+                    <div class="p-6 rounded-xl space-y-4 opacity-90 bg-gray-50 dark:bg-slate-800 transition-colors">
+                        <p class="font-semibold text-lg text-blue-600 dark:text-blue-400" data-i18n="team_members">G6 小組成員：楊承逸、王齡誼、呂沛岑、吳櫂笙、吳樹豫、吳羽棠、葉芳辰</p>
+                        <p><strong data-i18n="team_collab_label">協作反思:</strong> <span data-i18n="team_collab">本團隊透過線上會議進行個案討論，共同完成心智圖分析與網頁架構規劃。組員間相互校閱內容，確保商業邏輯與網頁設計之一致性。</span></p>
+                        <p class="flex items-start gap-2">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-green-500 flex-shrink-0"></i>
+                            <span><strong data-i18n="team_ai_label">AI 聲明:</strong> <span data-i18n="team_ai">本專案使用 AI 工具 (Gemini) 協助生成網頁框架、RWD 佈局及部分內容潤飾。所有數據與商業分析皆基於課堂教材與本組產出之心智圖，AI 僅作為輔助開發與排版工具，符合學術誠信原則。</span></span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- 頁尾 -->
+        <footer class="py-8 mt-auto text-center text-sm bg-gray-800 text-gray-200 dark:bg-black dark:text-gray-400 transition-colors">
+            <p class="font-bold text-base mb-2" data-i18n="footer_course">1142 國際策略管理 - 期末互動式學習網頁</p>
+            <p data-i18n="footer_teacher">授課教師：梅筱珍 | 助教：戴子然、王毓翰</p>
+            <p class="mt-4 opacity-50">&copy; 2026 國際策略管理 G6 Merida. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        // --- 字典庫 (Bilingual) ---
+        const dict = {
+            zh: {
+                nav_home: "首頁", nav_company: "公司介紹", nav_market: "市場分析", nav_resources: "資源評價", nav_strategy: "成長策略", nav_quiz: "互動測驗", nav_team: "團隊與反思", nav_references: "引用資料",
+                hero_title: "南亞科技 Nanya Technology", hero_subtitle: "驅動未來的記憶體核心 | 全球第四大 DRAM 製造商", hero_btn: "開始探索", audio_player_title: "動機與介紹語音 (Motivation & Intro)",
+                comp_title: "公司介紹與財務資訊", comp_hist_title: "組織與歷史", comp_hist_desc: "隸屬於台塑集團，為台灣最大、全球第四大 DRAM 製造商。具備從電路設計、製造生產到全球行銷的完整體系。業務涵蓋消費性、通訊及車用記憶體。", comp_fin_title: "財務表現 (營收與EPS)", comp_fin_rev24: "2024年營收: 約 341.12 億元 (成長 14.2%)", comp_fin_rev25: "2025年預估: 665.37 億元", comp_fin_eps: "EPS波動: $7.4 -> $2.40 -> -$2.12 (受DRAM週期影響)",
+                mkt_title: "市場分析與競爭", mkt_desc1: "主要競爭對手為三星 (Samsung)、SK海力士 (SK Hynix) 及美光 (Micron)。", mkt_desc2: "DRAM 市場近期受 AI 需求驅動，PC和手機市場庫存修正後迎來大清倉，帶動報價回升。南亞科積極佈局高階與客製化記憶體市場。",
+                res_title: "資源評價 (翻轉字卡)", res_hover: "Hover to flip / 懸停翻轉", res_card1_front: "技術與研發資源", res_card1_back: "加速10奈米級世代技術轉換，掌握核心專利。研發新一代 DDR5/LPDDR5 晶片，提升產品附加價值。", res_card2_front: "集團與財務資源", res_card2_back: "背靠台塑集團強大資金庫，穩定資本支出與建廠計畫。即使面臨產業低谷，仍具備高度營運韌性。", res_card3_front: "永續與ESG資源", res_card3_back: "致力綠色製造、水資源循環再利用。實踐在地關懷與社會共好，打造高績效綠色企業。",
+                str_title: "未來成長策略", str_1: "加速世代轉換: 推進新世代製程，縮短與三大廠技術差距。", str_2: "拓展AI應用: 針對伺服器與AI終端設備，提供高效能記憶體解決方案。", str_3: "產能最佳化: 依據市場需求動態調整產能，提升毛利率。",
+                job_title: "104 職缺搜尋 (Mock Data)", job_1_name: "先進製程研發工程師", job_1_req: "具備半導體物理基礎，熟悉元件特性分析。", job_1_pay: "薪資: 月薪 50,000 - 80,000 元", job_2_name: "海外技術行銷專員", job_2_req: "精通英文，具備記憶體產品基礎知識。", job_2_pay: "薪資: 面議 (具備績效獎金)",
+                quiz_title: "互動問答挑戰", quiz_score: "您的得分: ", quiz_reset: "重新測驗", quiz_correct_msg: "答對了！", quiz_wrong_msg: "答錯了，請再試一次。",
+                quiz_q1: "南亞科技目前在全球 DRAM 市場的排名是第幾？", quiz_o1_1: "第一大", quiz_o1_2: "第三大", quiz_o1_3: "第四大", quiz_o1_4: "第五大",
+                quiz_q2: "南亞科技隸屬於台灣哪一個大型企業集團？", quiz_o2_1: "台積電集團", quiz_o2_2: "台塑集團", quiz_o2_3: "鴻海集團", quiz_o2_4: "聯發科集團",
+                quiz_q3: "根據預測，南亞科2025年的營收預估為多少？", quiz_o3_1: "約 341 億元", quiz_o3_2: "約 500 億元", quiz_o3_3: "約 665 億元", quiz_o3_4: "約 1000 億元",
+                team_title: "團隊介紹、協作與 AI 反思", team_members: "G6 小組成員：楊承逸、王齡誼、呂沛岑、吳櫂笙、吳樹豫、吳羽棠、葉芳辰", team_collab_label: "協作反思:", team_collab: "本團隊透過線上會議進行個案討論，共同完成心智圖分析與網頁架構規劃。組員間相互校閱內容，確保商業邏輯與網頁設計之一致性。", team_ai_label: "AI 聲明:", team_ai: "本專案使用 AI 工具 (Gemini) 協助生成網頁框架、RWD 佈局及部分內容潤飾。所有數據與商業分析皆基於課堂教材與本組產出之心智圖，AI 僅作為輔助開發與排版工具，符合學術誠信原則。",
+                footer_course: "1142 國際策略管理 - 期末互動式學習網頁", footer_teacher: "授課教師：梅筱珍 | 助教：戴子然、王毓翰"
+            },
+            en: {
+                nav_home: "Home", nav_company: "Company", nav_market: "Market", nav_resources: "Resources", nav_strategy: "Strategy", nav_quiz: "Quiz", nav_team: "Team", nav_references: "References",
+                hero_title: "Nanya Technology", hero_subtitle: "Driving the Future of Memory | Global Top 4 DRAM Maker", hero_btn: "Start Exploring", audio_player_title: "Motivation & Intro Audio",
+                comp_title: "Company Profile & Financials", comp_hist_title: "Organization & History", comp_hist_desc: "A member of the Formosa Plastics Group, Nanya is the largest in Taiwan and the 4th largest DRAM manufacturer globally. It has a complete system from design and manufacturing to global marketing.", comp_fin_title: "Financial Performance", comp_fin_rev24: "2024 Revenue: ~NT$34.11 Billion (Up 14.2%)", comp_fin_rev25: "2025 Forecast: NT$66.53 Billion", comp_fin_eps: "EPS Volatility: $7.4 -> $2.40 -> -$2.12 (Cyclical)",
+                mkt_title: "Market Analysis", mkt_desc1: "Major competitors include Samsung, SK Hynix, and Micron.", mkt_desc2: "The DRAM market is currently driven by AI demand. After inventory corrections in PC and mobile sectors, prices are rebounding. Nanya is expanding into premium and customized memory.",
+                res_title: "Resource Evaluation", res_hover: "Hover to flip", res_card1_front: "R&D Resources", res_card1_back: "Accelerating 10nm-class technology transition and securing core patents. Developing next-gen DDR5/LPDDR5 to boost product value.", res_card2_front: "Financial Resources", res_card2_back: "Backed by the Formosa Plastics Group's strong capital. Maintains stable CAPEX and operational resilience even during industry downturns.", res_card3_front: "ESG & Sustainability", res_card3_back: "Committed to green manufacturing and water recycling. Actively engaging in local communities to build a high-performance green enterprise.",
+                str_title: "Growth Strategy", str_1: "Accelerate Tech Node Transition: Narrowing the gap with the top 3 makers.", str_2: "Expand AI Applications: Providing high-performance memory for servers and edge AI.", str_3: "Optimize Production: Dynamically adjusting capacity based on market needs to improve margins.",
+                job_title: "104 Job Vacancies (Mock)", job_1_name: "Advanced Process R&D Engineer", job_1_req: "Solid foundation in semiconductor physics and device characterization.", job_1_pay: "Salary: NT$50,000 - 80,000 / month", job_2_name: "Technical Marketing Specialist", job_2_req: "Fluent in English with basic knowledge of memory products.", job_2_pay: "Salary: Negotiable (Performance bonus)",
+                quiz_title: "Interactive Quiz", quiz_score: "Your Score: ", quiz_reset: "Retry Quiz", quiz_correct_msg: "Correct!", quiz_wrong_msg: "Incorrect, try again.",
+                quiz_q1: "What is Nanya Technology's global ranking in the DRAM market?", quiz_o1_1: "1st", quiz_o1_2: "3rd", quiz_o1_3: "4th", quiz_o1_4: "5th",
+                quiz_q2: "Which major Taiwanese conglomerate does Nanya belong to?", quiz_o2_1: "TSMC Group", quiz_o2_2: "Formosa Plastics Group", quiz_o2_3: "Foxconn Group", quiz_o2_4: "MediaTek Group",
+                quiz_q3: "What is the forecasted revenue for Nanya in 2025?", quiz_o3_1: "~34.1 Billion", quiz_o3_2: "~50 Billion", quiz_o3_3: "~66.5 Billion", quiz_o3_4: "~100 Billion",
+                team_title: "Team, Collaboration & AI Disclosure", team_members: "Group G6 Members: 楊承逸, 王齡誼, 呂沛岑, 吳櫂笙, 吳樹豫, 吳羽棠, 葉芳辰", team_collab_label: "Collaboration:", team_collab: "Our team conducted online meetings for case study discussions, jointly mapped out the mind map, and planned the web architecture. Members reviewed each other's work to ensure consistency.", team_ai_label: "AI Disclosure:", team_ai: "This project utilized AI tools (Gemini) to assist in generating the web framework, RWD layout, and text refinement. All analytical data is based on course materials and our team's mind map. AI was used strictly as an assistive tool, adhering to academic integrity.",
+                footer_course: "1142 International Strategic Management - Web Project", footer_teacher: "Instructor: Mei, Hsiao-Chen | TAs: Dai, Zi-Ran & Wang, Yu-Han"
+            }
+        };
+
+        // --- 狀態管理 ---
+        let currentLang = 'zh';
+        let currentTheme = 'light';
+        let isSpeaking = false;
+        let quizState = { q1: null, q2: null, q3: null };
+
+        // 測驗設定
+        const quizData = [
+            { id: 'q1', correct: 3, options: [1,2,3,4] }, // 第四大
+            { id: 'q2', correct: 2, options: [1,2,3,4] }, // 台塑
+            { id: 'q3', correct: 3, options: [1,2,3,4] }  // 665億
+        ];
+
+        // --- 初始化 ---
+        window.onload = () => {
+            lucide.createIcons();
+            renderQuiz();
+            updateContent();
+        };
+
+        // --- 切換分頁邏輯 ---
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Show target tab
+            document.getElementById(tabId).classList.add('active');
+            window.scrollTo(0, 0);
+
+            // Update sidebar buttons styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('text-blue-600', 'dark:text-blue-400', 'font-bold');
+                    btn.classList.remove('hover:text-blue-500');
+                } else {
+                    btn.classList.remove('text-blue-600', 'dark:text-blue-400', 'font-bold');
+                    btn.classList.add('hover:text-blue-500');
+                }
+            });
+        }
+
+        // --- 切換語系邏輯 ---
+        function toggleLang() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            updateContent();
+        }
+
+        function updateContent() {
+            document.documentElement.lang = currentLang;
+            // 更新所有帶有 data-i18n 的元素
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[currentLang][key]) {
+                    el.innerText = dict[currentLang][key];
+                }
+            });
+            updateQuizUI(); // 更新測驗文字
+        }
+
+        // --- 切換明暗模式邏輯 ---
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            if (currentTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        // --- 語音導覽邏輯 ---
+        function toggleSpeech() {
+            const volOff = document.getElementById('icon-vol-off');
+            const volOn = document.getElementById('icon-vol-on');
+            
+            if (!('speechSynthesis' in window)) {
+                console.warn("Your browser does not support Speech Synthesis.");
+                return;
+            }
+
+            if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                isSpeaking = false;
+                volOff.classList.remove('hidden');
+                volOn.classList.add('hidden');
+            } else {
+                const t = dict[currentLang];
+                const introText = currentLang === 'zh' 
+                    ? `${t.hero_title}。${t.hero_subtitle}。${t.comp_hist_desc}`
+                    : `${t.hero_title}. ${t.hero_subtitle}. ${t.comp_hist_desc}`;
+                
+                const utterance = new SpeechSynthesisUtterance(introText);
+                
+                // 尋找目標語音
+                const voices = window.speechSynthesis.getVoices();
+                let targetVoice;
+                if (currentLang === 'en') {
+                    targetVoice = voices.find(v => v.lang.includes('en-GB') && v.name.toLowerCase().includes('male')) || voices.find(v => v.lang.includes('en-GB'));
+                } else {
+                    targetVoice = voices.find(v => v.name.includes('Yating')) || voices.find(v => v.lang.includes('zh-TW'));
+                }
+                if (targetVoice) utterance.voice = targetVoice;
+                
+                utterance.onend = () => {
+                    isSpeaking = false;
+                    volOff.classList.remove('hidden');
+                    volOn.classList.add('hidden');
+                };
+
+                window.speechSynthesis.speak(utterance);
+                isSpeaking = true;
+                volOff.classList.add('hidden');
+                volOn.classList.remove('hidden');
+            }
+        }
+
+        // --- 互動測驗邏輯 ---
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            quizData.forEach((q, index) => {
+                const qNum = index + 1;
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <p class="font-semibold text-lg mb-4">${qNum}. <span data-i18n="quiz_q${qNum}"></span></p>
+                    <div class="grid grid-cols-2 gap-4" id="options-${q.id}">
+                        ${q.options.map(optNum => `
+                            <button id="btn-${q.id}-${optNum}" onclick="answerQuiz('${q.id}', ${optNum})" class="py-3 px-4 rounded-lg border transition border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700">
+                                <span data-i18n="quiz_o${qNum}_${optNum}"></span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="msg-${q.id}" class="mt-2 flex items-center gap-2 hidden font-medium"></p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function answerQuiz(qId, selectedOption) {
+            if (quizState[qId] !== null) return; // 已經答過就不能再點
+            
+            quizState[qId] = selectedOption;
+            updateQuizUI();
+        }
+
+        function updateQuizUI() {
+            let totalScore = 0;
+            
+            quizData.forEach(q => {
+                const selected = quizState[q.id];
+                const msgEl = document.getElementById(`msg-${q.id}`);
+                
+                if (selected !== null) {
+                    const isCorrect = selected === q.correct;
+                    if (isCorrect) totalScore++;
+                    
+                    // 更新按鈕樣式
+                    q.options.forEach(opt => {
+                        const btn = document.getElementById(`btn-${q.id}-${opt}`);
+                        btn.disabled = true;
+                        btn.className = "py-3 px-4 rounded-lg border transition opacity-50 cursor-not-allowed border-gray-300 dark:border-gray-600"; // 重置並加上禁用樣式
+                        
+                        if (opt === q.correct && selected === q.correct) {
+                            btn.className = "py-3 px-4 rounded-lg border transition bg-green-500 text-white border-green-500";
+                        }
+                    });
+
+                    // 顯示訊息
+                    msgEl.classList.remove('hidden');
+                    if (isCorrect) {
+                        msgEl.className = "mt-2 flex items-center gap-2 text-green-500 font-medium";
+                        msgEl.innerHTML = `<i data-lucide="check-circle" class="w-5 h-5"></i> <span data-i18n="quiz_correct_msg">${dict[currentLang]['quiz_correct_msg']}</span>`;
+                    } else {
+                        msgEl.className = "mt-2 flex items-center gap-2 text-red-500 font-medium";
+                        msgEl.innerHTML = `<i data-lucide="x-circle" class="w-5 h-5"></i> <span data-i18n="quiz_wrong_msg">${dict[currentLang]['quiz_wrong_msg']}</span>`;
+                    }
+                    lucide.createIcons(); // 重新渲染新加入的圖標
+                } else {
+                    // 還沒作答的狀態
+                    msgEl.classList.add('hidden');
+                    q.options.forEach(opt => {
+                        const btn = document.getElementById(`btn-${q.id}-${opt}`);
+                        btn.disabled = false;
+                        btn.className = "py-3 px-4 rounded-lg border transition border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700";
+                    });
+                }
+            });
+
+            document.getElementById('quiz-total-score').innerText = totalScore;
+        }
+
+        function resetQuiz() {
+            quizState = { q1: null, q2: null, q3: null };
+            updateQuizUI();
+        }
+    </script>
+</body>
+</html>
